@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeri Gaya Studio Animasi</title>
+<meta name="description" content="Satu kalimat, banyak gaya. Lihat contoh tiap gaya Studio Animasi, salin nama gayanya, lalu pakai di Claude. Gratis.">
+<style>
+  /* ====== UBAH DI SINI ====== */
+  :root{
+    --bg:#121212; --panel:#1a1a1a; --line:#2c2c2c; --text:#ececec; --muted:#9a9a9a; --accent:#FF7A00;
+  }
+  /* ========================== */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);font-family:Poppins,"Segoe UI",system-ui,sans-serif;line-height:1.5;
+       background-image:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.2px);background-size:28px 28px}
+  .mono{font-family:"JetBrains Mono","DejaVu Sans Mono",Menlo,Consolas,monospace}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+  header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+  .kicker{font-size:12px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+  h1{font-size:clamp(30px,6vw,54px);line-height:1.1;margin:12px 0 14px;font-weight:800;letter-spacing:-.02em}
+  h1 mark{background:var(--accent);color:#121212;padding:0 .18em}
+  .lead{color:#c9c9c9;max-width:640px;font-size:16px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:2px solid var(--accent);
+       color:var(--text);text-decoration:none;font-weight:700;font-size:15px;background:transparent;cursor:pointer;border-radius:2px}
+  .btn.primary{background:var(--accent);color:#121212}
+  .btn:focus-visible,.copy:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 8px}
+  .how div{border:1px solid var(--line);background:var(--panel);padding:14px}
+  .how b{display:block;color:var(--accent);font-size:13px;margin-bottom:4px}
+  .how span{font-size:14px;color:#c9c9c9}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;padding:28px 0 40px}
+  .card{border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column}
+  .vid{position:relative;aspect-ratio:9/16;background:#000;overflow:hidden;cursor:pointer}
+  .vid video{width:100%;height:100%;object-fit:cover;display:block}
+  .num{position:absolute;top:8px;left:8px;background:var(--accent);color:#121212;font-size:12px;font-weight:700;padding:2px 7px}
+  .body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .name{font-size:19px;font-weight:800}
+  .use{font-size:14px;color:#bdbdbd;flex:1}
+  .prompt{font-size:12.5px;color:var(--muted);border:1px dashed var(--line);padding:8px;word-break:break-word}
+  .copy{min-height:44px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-weight:700;font-size:14px;cursor:pointer;border-radius:2px}
+  .copy.ok{background:var(--accent);color:#121212}
+  .vid img{width:100%;height:100%;object-fit:cover;display:block}
+  .badge{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:2px 7px;letter-spacing:.06em}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:24px}
+  .tabs{display:flex;border:1px solid var(--line)}
+  .tab{min-height:44px;padding:0 16px;background:transparent;color:var(--muted);border:0;font:inherit;font-weight:700;cursor:pointer}
+  .tab.on{background:var(--accent);color:#121212}
+  #cari{flex:1;min-width:180px;min-height:44px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:0 12px;font:inherit;font-size:16px}
+  #hit{color:var(--muted);font-size:13px}
+  #kosong{color:var(--muted);padding:0 0 40px}
+  .card[hidden]{display:none}
+  .progres{margin-top:16px;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pill{border:1px solid var(--accent);color:var(--text);padding:4px 10px}
+  .pill b{color:var(--accent)}
+  .dukung{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--accent);background:var(--panel);padding:22px;margin:0 0 44px}
+  .dukung h2{font-size:22px;font-weight:800;margin-bottom:6px}
+  .dukung p{color:#c9c9c9;font-size:15px;max-width:620px}
+  .dukung .kecil{color:var(--muted);font-size:12.5px;margin-top:8px}
+  footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);font-size:13.5px}
+  footer a{color:var(--text)}
+  @media (max-width:640px){.how{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.name{font-size:16px}.use{font-size:13px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker mono">Studio Animasi · galeri gaya</div>
+    <h1>Satu kalimat, <mark>banyak gaya.</mark></h1>
+    <p class="lead">Semua contoh di bawah memakai kalimat yang sama: <em>"Mulai saja dulu. Sempurna bisa menyusul."</em> Yang berubah hanya gayanya. Pilih yang kamu suka, salin perintahnya, lalu tempel waktu minta reel ke Claude.</p>
+    <p class="progres mono"><span class="pill"><b id="jml">20</b> dari 60+ gaya</span> Terus ditambah tiap minggu.</p>
+    <div class="cta">
+      <a class="btn primary" id="dl" href="https://bit.ly/Animasistudio-ig" target="_blank" rel="noopener">Download skill gratis</a>
+      <a class="btn" href="https://instagram.com/syaiful.amin.id" target="_blank" rel="noopener">@syaiful.amin.id</a>
+      <a class="btn" href="#traktir">☕ Traktir</a>
+    </div>
+    <div class="how">
+      <div><b class="mono">01 · PILIH</b><span>Putar contohnya, cari gaya yang cocok dengan isi videomu.</span></div>
+      <div><b class="mono">02 · SALIN</b><span>Ketuk "Salin perintah". Nama gayanya ikut tersalin.</span></div>
+      <div><b class="mono">03 · TEMPEL</b><span>Di chat Claude yang sudah terpasang skill Studio Animasi.</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tools">
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-f="semua">Semua</button><button class="tab" data-f="video">Video</button><button class="tab" data-f="gambar">Gambar</button>
+    </div>
+    <input id="cari" type="search" placeholder="Cari nama gaya..." aria-label="Cari nama gaya">
+    <span id="hit" class="mono"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p id="kosong" hidden>Gaya itu belum ada di galeri. Coba nama lain.</p>
+  <section class="dukung" aria-labelledby="dk">
+    <div>
+      <h2 id="dk">Galeri ini bermanfaat? <span aria-hidden="true">☕</span></h2>
+      <p>Semua di sini gratis dan akan tetap gratis. Kalau mau, kamu bisa traktir kopi. Dukunganmu saya pakai untuk terus menambah gaya baru dan membuat tutorial berikutnya.</p>
+      <p class="kecil">Traktiran ini sukarela, untuk mendukung galeri dan tutorial saya. Bukan pembayaran untuk skill: download skill tetap gratis tanpa syarat.</p>
+    </div>
+    <a class="btn primary" id="traktir" href="https://trakteer.id/syaiful.amin.id/tip" target="_blank" rel="noopener">☕ Traktir kopi di Trakteer</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Skill dasar Studio Animasi dibuat oleh <a href="https://instagram.com/barakahraaz" target="_blank" rel="noopener">@barakahraaz</a>, diterjemahkan dan disesuaikan oleh @syaiful.amin.id. <strong>Gratis, tidak untuk dijual.</strong></p>
+    <p style="margin-top:8px">Skill ini memakai kuota Claude cukup banyak. Di akun gratis, mulai dari video pendek sekitar 30 detik.</p>
+  </div>
+</footer>
+
+<script>
+/* ====== DAFTAR GAYA: tambah gaya baru cukup dengan menambah satu baris di sini ====== */
+const GAYA = [
+  {id:'blueprint',   nama:'Blueprint',        cocok:'Tutorial, langkah-langkah, perbandingan dulu vs sekarang.'},
+  {id:'line-art',    nama:'Line art',         cocok:'Cerita tenang, perjalanan, dari titik A ke titik B.'},
+  {id:'retro-os',    nama:'Retro OS',         cocok:'Konten teknologi, proses, error dan solusi, humor kantor.'},
+  {id:'flat-vector', nama:'Flat vector',      cocok:'Penjelasan cepat dan ceria, tips singkat, anak muda.'},
+  {id:'minimal',     nama:'Minimal geometry', cocok:'Kutipan, renungan, satu ide besar yang sederhana.'},
+  {id:'hand-drawn',  nama:'Hand-drawn',       cocok:'Catatan pribadi, belajar, kesan coretan di papan tulis.'},
+  {id:'riso',        nama:'Riso print',       cocok:'Daftar, tantangan harian, angka dan progres.'},
+  {id:'swiss',       nama:'Swiss grid',       cocok:'Pernyataan tegas, judul besar, konten bergaya poster.'},
+  {id:'matisse',     nama:'Matisse cutouts',  cocok:'Konten kreatif, santai, penuh warna.'},
+  {id:'paper',       nama:'Paper diorama',    cocok:'Alam, perjalanan, cerita yang hangat.'},
+  /* --- batch 2: contoh gambar --- */
+  {id:'cinematic',     nama:'Cinematic',         cocok:'Cerita malam, renungan, suasana dramatis.', jenis:'gambar'},
+  {id:'newsprint',     nama:'Newsprint collage', cocok:'Fakta vs mitos, peringatan, kabar penting.', jenis:'gambar'},
+  {id:'pixel',         nama:'Pixel quest',       cocok:'Gaming, level up, tantangan, progres.', jenis:'gambar'},
+  {id:'stained-glass', nama:'Stained glass',     cocok:'Kutipan bijak, momen penuh cahaya.', jenis:'gambar'},
+  {id:'cyanotype',     nama:'Cyanotype',         cocok:'Alam, ide sederhana, kesan klasik dan tenang.', jenis:'gambar'},
+  {id:'linocut',       nama:'Linocut',           cocok:'Pernyataan tegas, semangat kerja, poster perjuangan.', jenis:'gambar'},
+  {id:'watercolour',   nama:'Watercolour bloom', cocok:'Konten lembut, perasaan, tumbuh pelan-pelan.', jenis:'gambar'},
+  {id:'art-deco',      nama:'Art deco foil',     cocok:'Pengumuman, momen spesial, kesan mewah.', jenis:'gambar'},
+  {id:'sumi-e',        nama:'Sumi-e wash',       cocok:'Renungan, kesabaran, ketenangan.', jenis:'gambar'},
+  {id:'iso-pastel',    nama:'Isometric pastel',  cocok:'Langkah bertahap, membangun sesuatu, rencana.', jenis:'gambar'}
+];
+/* =================================================================================== */
+
+const grid = document.getElementById('grid');
+GAYA.forEach((g, i) => {
+  const perintah = `Bikin reel tentang [topikmu], pakai gaya ${g.nama}.`;
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.innerHTML = `
+    ${g.jenis === 'gambar'
+      ? `<div class="vid img"><img src="gambar/${g.id}.jpg" alt="Contoh gaya ${g.nama}" loading="lazy"><span class="num mono">${String(i + 1).padStart(2, '0')}</span><span class="badge mono">gambar</span></div>`
+      : `<div class="vid" role="button" tabindex="0" aria-label="Putar contoh gaya ${g.nama}"><video src="video/${g.id}.mp4" poster="poster/${g.id}.jpg" muted loop playsinline preload="none"></video><span class="num mono">${String(i + 1).padStart(2, '0')}</span><span class="badge mono">video</span></div>`}
+    <div class="body">
+      <div class="name">${g.nama}</div>
+      <div class="use">${g.cocok}</div>
+      <div class="prompt mono">${perintah}</div>
+      <button class="copy" type="button">Salin perintah</button>
+    </div>`;
+  card.dataset.jenis = g.jenis || 'video';
+  card.dataset.nama = g.nama.toLowerCase();
+  const v = card.querySelector('video');
+  const box = card.querySelector('.vid');
+  if (v) {
+    const toggle = () => { v.paused ? v.play().catch(()=>{}) : v.pause(); };
+    box.addEventListener('click', toggle);
+    box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  }
+  card.querySelector('.copy').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(perintah); }
+    catch { const ta = document.createElement('textarea'); ta.value = perintah; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch {} ta.remove(); }
+    b.textContent = 'Tersalin ✓'; b.classList.add('ok');
+    setTimeout(() => { b.textContent = 'Salin perintah'; b.classList.remove('ok'); }, 1600);
+  });
+  grid.appendChild(card);
+});
+
+// Filter jenis + pencarian
+let F = 'semua';
+const apply = () => {
+  const q = document.getElementById('cari').value.trim().toLowerCase(); let n = 0;
+  grid.querySelectorAll('.card').forEach(c => { const ok = (F === 'semua' || c.dataset.jenis === F) && c.dataset.nama.includes(q); c.hidden = !ok; if (ok) n++; });
+  document.getElementById('hit').textContent = n + ' gaya'; document.getElementById('kosong').hidden = n > 0;
+};
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.tab').forEach(x => x.classList.remove('on')); b.classList.add('on'); F = b.dataset.f; apply(); }));
+document.getElementById('cari').addEventListener('input', apply); apply();
+document.getElementById('jml').textContent = GAYA.length;
+
+// Putar otomatis video yang sedang terlihat di layar (tanpa suara), jeda saat keluar layar.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    const v = en.target.querySelector('video');
+    if (en.isIntersecting) { v.preload = 'auto'; v.play().catch(()=>{}); } else v.pause();
+  }), { threshold: .6 });
+  document.querySelectorAll('.vid:not(.img)').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
