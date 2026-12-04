@@ -1,6 +1,6 @@
 {
   // Nama harus sama persis dengan nama Worker di Cloudflare
-  "name": "galeri-gaya-v2",
+  "name": "galery-gaya",
   "compatibility_date": "2026-11-01",
   // Isi situs ada di folder public/
   "assets": { "directory": "./public" }
