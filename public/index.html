@@ -71,7 +71,7 @@
     <div class="kicker mono">Studio Animasi · galeri gaya</div>
     <h1>Satu kalimat, <mark>banyak gaya.</mark></h1>
     <p class="lead">Semua contoh di bawah memakai kalimat yang sama: <em>"Mulai saja dulu. Sempurna bisa menyusul."</em> Yang berubah hanya gayanya. Pilih yang kamu suka, salin perintahnya, lalu tempel waktu minta reel ke Claude.</p>
-    <p class="progres mono"><span class="pill"><b id="jml">20</b> dari 60+ gaya</span> Terus ditambah tiap minggu.</p>
+    <p class="progres mono"><span class="pill"><b id="jml">60</b> gaya lengkap</span> Semua gaya Studio Animasi ada di sini.</p>
     <div class="cta">
       <a class="btn primary" id="dl" href="https://bit.ly/Animasistudio-ig" target="_blank" rel="noopener">Download skill gratis</a>
       <a class="btn" href="https://instagram.com/syaiful.amin.id" target="_blank" rel="noopener">@syaiful.amin.id</a>
@@ -116,14 +116,14 @@
 /* ====== DAFTAR GAYA: tambah gaya baru cukup dengan menambah satu baris di sini ====== */
 const GAYA = [
   {id:'blueprint',   nama:'Blueprint',        cocok:'Tutorial, langkah-langkah, perbandingan dulu vs sekarang.'},
-  {id:'line-art',    nama:'Line art',         cocok:'Cerita tenang, perjalanan, dari titik A ke titik B.'},
+  {id:'line-art',    nama:'Line-art story',         cocok:'Cerita tenang, perjalanan, dari titik A ke titik B.'},
   {id:'retro-os',    nama:'Retro OS',         cocok:'Konten teknologi, proses, error dan solusi, humor kantor.'},
   {id:'flat-vector', nama:'Flat vector',      cocok:'Penjelasan cepat dan ceria, tips singkat, anak muda.'},
   {id:'minimal',     nama:'Minimal geometry', cocok:'Kutipan, renungan, satu ide besar yang sederhana.'},
   {id:'hand-drawn',  nama:'Hand-drawn',       cocok:'Catatan pribadi, belajar, kesan coretan di papan tulis.'},
   {id:'riso',        nama:'Riso print',       cocok:'Daftar, tantangan harian, angka dan progres.'},
-  {id:'swiss',       nama:'Swiss grid',       cocok:'Pernyataan tegas, judul besar, konten bergaya poster.'},
-  {id:'matisse',     nama:'Matisse cutouts',  cocok:'Konten kreatif, santai, penuh warna.'},
+  {id:'swiss',       nama:'Swiss grid poster',       cocok:'Pernyataan tegas, judul besar, konten bergaya poster.'},
+  {id:'matisse',     nama:'Matisse cut-outs',  cocok:'Konten kreatif, santai, penuh warna.'},
   {id:'paper',       nama:'Paper diorama',    cocok:'Alam, perjalanan, cerita yang hangat.'},
   /* --- batch 2: contoh gambar --- */
   {id:'cinematic',     nama:'Cinematic',         cocok:'Cerita malam, renungan, suasana dramatis.', jenis:'gambar'},
@@ -157,7 +157,28 @@ const GAYA = [
   {id:'frosted',       nama:'Frosted glass',      cocok:'Aplikasi, teknologi modern, ajakan klik.', jenis:'gambar'},
   {id:'flow-field',    nama:'Flow field',         cocok:'Ide abstrak, kreativitas, data dan AI.', jenis:'gambar'},
   {id:'time-road',     nama:'Time road',          cocok:'Rencana, tahapan, perjalanan dari hari 1.', jenis:'gambar'},
-  {id:'nouveau',       nama:'Nouveau card',       cocok:'Ucapan, kutipan indah, momen spesial.', jenis:'gambar'}
+  {id:'nouveau',       nama:'Nouveau card',       cocok:'Ucapan, kutipan indah, momen spesial.', jenis:'gambar'},
+  /* --- batch 5-6: contoh gambar --- */
+  {id:'pastel-cinema', nama:'Pastel cinema', cocok:'Kisah tenang, kenangan, suasana film lembut.', jenis:'gambar'},
+  {id:'ember-light', nama:'Ember light', cocok:'Perjalanan malam, satu orang yang menerangi sekitarnya.', jenis:'gambar'},
+  {id:'lamp-ink', nama:'Lamp ink', cocok:'Momen pribadi, kota malam, tulisan tangan.', jenis:'gambar'},
+  {id:'iso-night', nama:'Iso night', cocok:'Satu ruangan dilihat utuh, cahaya yang berubah.', jenis:'gambar'},
+  {id:'impasto', nama:'Impasto', cocok:'Satu tempat di satu waktu, dunia yang mulai berwarna.', jenis:'gambar'},
+  {id:'rim-light', nama:'Rim-light stick', cocok:'Cerita kebaikan antar orang, orang yang berubah.', jenis:'gambar'},
+  {id:'manuscript', nama:'Manuscript page', cocok:'Kutipan penting, catatan resmi, kesan kuno.', jenis:'gambar'},
+  {id:'compass-bloom', nama:'Compass bloom', cocok:'Keteraturan, daftar langkah, pola yang rapi.', jenis:'gambar'},
+  {id:'gold-vine', nama:'Gold vine', cocok:'Pertumbuhan, ucapan, momen yang berharga.', jenis:'gambar'},
+  {id:'lattice-light', nama:'Lattice light', cocok:'Cahaya setelah gelap, harapan, petunjuk.', jenis:'gambar'},
+  {id:'ink-in-water', nama:'Ink in water', cocok:'Hal kecil yang menyebar, dampak sebuah kebiasaan.', jenis:'gambar'},
+  {id:'pressed-flower', nama:'Pressed-flower journal', cocok:'Cerita sehari-hari, pengingat lembut.', jenis:'gambar'},
+  {id:'lantern-night', nama:'Lantern night', cocok:'Penghiburan, cahaya kecil di tengah gelap.', jenis:'gambar'},
+  {id:'chapter-cards', nama:'Chapter cards', cocok:'Satu hal dengan beberapa poin, "3 tanda", rangkuman.', jenis:'gambar'},
+  {id:'watercolour-sketch', nama:'Watercolour sketchbook', cocok:'Dari gelisah jadi tenang, catatan perjalanan.', jenis:'gambar'},
+  {id:'papercraft', nama:'Papercraft kit', cocok:'Membangun sesuatu, cara kerja sebuah benda.', jenis:'gambar'},
+  {id:'essay-collage', nama:'Essay collage', cocok:'Cerita, sejarah, hubungan antar hal.', jenis:'gambar'},
+  {id:'voxel-diorama', nama:'Voxel diorama', cocok:'Tempat yang dibangun, rumah, tempat istirahat.', jenis:'gambar'},
+  {id:'growing-island', nama:'Growing island', cocok:'Kebiasaan kecil yang membangun, komunitas tumbuh.', jenis:'gambar'},
+  {id:'one-line', nama:'One line', cocok:'Satu hal yang berubah jadi hal berikutnya, perjalanan hidup.', jenis:'gambar'}
 ];
 /* =================================================================================== */
 
