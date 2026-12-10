@@ -55,6 +55,12 @@
   .progres{margin-top:16px;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .pill{border:1px solid var(--accent);color:var(--text);padding:4px 10px}
   .pill b{color:var(--accent)}
+  .lain{margin:0 0 28px}
+  .lain h2{font-size:22px;font-weight:800;margin-bottom:12px}
+  .lain-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .lain-item{border:1px solid var(--line);background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:8px}
+  .lain-item b{font-size:18px}
+  .lain-item p{color:#bdbdbd;font-size:14px;flex:1}
   .dukung{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--accent);background:var(--panel);padding:22px;margin:0 0 44px}
   .dukung h2{font-size:22px;font-weight:800;margin-bottom:6px}
   .dukung p{color:#c9c9c9;font-size:15px;max-width:620px}
@@ -95,6 +101,16 @@
   </div>
   <div class="grid" id="grid"></div>
   <p id="kosong" hidden>Gaya itu belum ada di galeri. Coba nama lain.</p>
+  <section class="lain" aria-labelledby="sl">
+    <h2 id="sl">Skill lainnya</h2>
+    <div class="lain-list">
+      <div class="lain-item">
+        <b>Template CLAUDE.md</b>
+        <p>Skill awal saya, dibuat supaya pemakaian token Claude lebih hemat.</p>
+        <a class="btn" href="https://bit.ly/template-claudemd-ig" target="_blank" rel="noopener">Download skill</a>
+      </div>
+    </div>
+  </section>
   <section class="dukung" aria-labelledby="dk">
     <div>
       <h2 id="dk">Galeri ini bermanfaat? <span aria-hidden="true">☕</span></h2>
